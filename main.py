@@ -1,9 +1,13 @@
+import warnings
+# Suppress YOLOv5 autocast deprecation warnings (from torch.hub cached code)
+warnings.filterwarnings("ignore", message=".*torch.cuda.amp.autocast.*", category=FutureWarning)
+
 import cv2
 import torch
 import numpy as np
 import pygame
 
-#Don't forget to double check the paths
+# Don't forget to double check the paths
 
 # Path to the alarm sound
 path_alarm = "Alarm/alarm.wav"
@@ -15,7 +19,7 @@ pygame.mixer.music.load(path_alarm)
 # Loading the model
 model = torch.hub.load('ultralytics/yolov5', 'yolov5s', pretrained=True)
 
-cap = cv2.VideoCapture("Test Videos/Pencuri.mp4")
+cap = cv2.VideoCapture("Test Videos\Pencuri_4.mp4")
 
 target_classes = ['person']
 
